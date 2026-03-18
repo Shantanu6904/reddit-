@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "tasks": {
+    "Install Dependencies": {
+      "label": "Install Dependencies",
+      "type": "npm",
+      "script": "install",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    "Setup Database": {
+      "label": "Setup Database",
+      "type": "npm",
+      "script": "db:setup",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "dependsOn": ["Install Dependencies"]
+    },
+    "Run Development Server": {
+      "label": "Run Development Server",
+      "type": "npm",
+      "script": "dev",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "isBackground": true,
+      "dependsOn": ["Setup Database"]
+    },
+    "Build Production": {
+      "label": "Build Production",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    "Open Database Studio": {
+      "label": "Open Database Studio",
+      "type": "npm",
+      "script": "db:studio",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    "Seed Demo Data": {
+      "label": "Seed Demo Data",
+      "type": "npm",
+      "script": "db:seed",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  }
+}
