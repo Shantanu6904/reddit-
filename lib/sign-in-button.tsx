@@ -1,35 +1,47 @@
 'use client';
 
+import Link from 'next/link';
 import { DEMO_MODE } from '@/lib/demo-config';
-import { Button } from '@/components/ui/button';
 
 interface SignInButtonProps {
-  mode?: 'modal' | 'redirect';
-  afterSignInUrl?: string;
+  className?: string;
   children?: React.ReactNode;
 }
 
-export function SignInButton({ 
-  mode = 'redirect',
-  afterSignInUrl = '/',
-  children 
-}: SignInButtonProps) {
-  if (!DEMO_MODE) {
-    // In production, use Clerk's SignInButton
-    const ClerkSignInButton = require('@clerk/nextjs').SignInButton;
+export function SignInButton({ className, children }: SignInButtonProps) {
+  const buttonText = children || 'साइन इन';
+
+  // In demo mode, always use our custom sign-in page
+  if (DEMO_MODE) {
     return (
-      <ClerkSignInButton mode={mode} afterSignInUrl={afterSignInUrl}>
-        {children}
-      </ClerkSignInButton>
+      <Link 
+        href="/sign-in" 
+        className={className || "px-5 py-2.5 rounded-full bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground hover:shadow-lg hover:shadow-secondary/25 hover:scale-105 transition-all text-sm font-semibold font-devanagari active:scale-95"}
+      >
+        {buttonText}
+      </Link>
     );
   }
 
-  // Demo mode: Direct link to sign-in page
-  return (
-    <Button asChild variant="default">
-      <a href="/sign-in">
-        {children || 'Sign In'}
-      </a>
-    </Button>
-  );
+  // In production mode, use Clerk's SignInButton
+  try {
+    const ClerkSignInButton = require('@clerk/nextjs').SignInButton;
+    return (
+      <ClerkSignInButton mode="redirect" afterSignInUrl="/">
+        <button className={className}>
+          {buttonText}
+        </button>
+      </ClerkSignInButton>
+    );
+  } catch (error) {
+    // Fallback if Clerk is not configured
+    return (
+      <Link 
+        href="/sign-in" 
+        className={className || "px-5 py-2.5 rounded-full bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground hover:shadow-lg hover:shadow-secondary/25 hover:scale-105 transition-all text-sm font-semibold font-devanagari active:scale-95"}
+      >
+        {buttonText}
+      </Link>
+    );
+  }
 }

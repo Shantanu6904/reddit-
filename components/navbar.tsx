@@ -163,10 +163,8 @@ export function Navbar({ onCreateClick }: NavbarProps) {
                 }}
               />
             ) : (
-              <SignInButton>
-                <button className="px-5 py-2.5 rounded-full bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground hover:shadow-lg hover:shadow-secondary/25 hover:scale-105 transition-all text-sm font-semibold font-devanagari active:scale-95">
-                  साइन इन
-                </button>
+              <SignInButton className="px-5 py-2.5 rounded-full bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground hover:shadow-lg hover:shadow-secondary/25 hover:scale-105 transition-all text-sm font-semibold font-devanagari active:scale-95">
+                साइन इन
               </SignInButton>
             )}
           </div>
@@ -251,12 +249,10 @@ export function Navbar({ onCreateClick }: NavbarProps) {
             <div className="mt-6 pt-6 border-t border-border">
               <UserButton />
             </div>
-          ) : (
+            ) : (
             <div className="mt-6 pt-6 border-t border-border">
-              <SignInButton>
-                <button className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground hover:shadow-lg transition-all text-center font-semibold font-devanagari">
-                  साइन इन
-                </button>
+              <SignInButton className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground hover:shadow-lg transition-all text-center font-semibold font-devanagari">
+                साइन इन
               </SignInButton>
             </div>
           )}

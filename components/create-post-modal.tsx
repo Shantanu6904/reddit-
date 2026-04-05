@@ -144,10 +144,8 @@ export function CreatePostModal({ isOpen, onClose }: CreatePostModalProps) {
           {!isSignedIn ? (
             <div className="text-center py-8">
               <p className="text-muted-foreground mb-4 font-devanagari">पोस्ट करण्यासाठी कृपया साइन इन करा</p>
-              <SignInButton>
-                <button className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium font-devanagari">
-                  साइन इन
-                </button>
+              <SignInButton className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium font-devanagari">
+                साइन इन
               </SignInButton>
             </div>
           ) : (
