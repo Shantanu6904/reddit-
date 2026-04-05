@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/use-auth';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
-import { Bell, Menu, X, Search, Moon, Sun, Plus, Sparkles, Home, User, Bookmark, Settings } from 'lucide-react';
+import { Bell, Menu, X, Search, Moon, Sun, Plus, Sparkles, Home, User, Bookmark, Settings, Hash } from 'lucide-react';
 import { NotificationsDropdown } from './notifications-dropdown';
 import { UserButton } from '@/lib/user-button';
 import { SignInButton } from '@/lib/sign-in-button';
@@ -63,9 +63,9 @@ export function Navbar({ onCreateClick }: NavbarProps) {
   const navLinks = [
     { href: '/', icon: Home, label: 'होम' },
     { href: '/explore', icon: Sparkles, label: 'एक्सप्लोर' },
-    { href: '/bookmarks', icon: Bookmark, label: 'बुकमार्क्स' },
+    { href: '/search', icon: Search, label: 'शोध' },
+    { href: '/notifications', icon: Bell, label: 'सूचना' },
     { href: '/profile', icon: User, label: 'प्रोफाइल' },
-    { href: '/settings', icon: Settings, label: 'सेटिंग्ज' },
   ];
 
   return (
