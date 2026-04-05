@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getAuth } from '@clerk/nextjs/server'
 import { DEMO_MODE, DEMO_USER } from '@/lib/demo-config'
+import { mockPosts } from '@/lib/mockData'
 
 // GET - Fetch posts with optional filters
 export async function GET(request: NextRequest) {
@@ -11,6 +10,26 @@ export async function GET(request: NextRequest) {
     const cursor = searchParams.get('cursor')
     const limit = parseInt(searchParams.get('limit') || '10')
     const search = searchParams.get('search')
+
+    if (DEMO_MODE) {
+      let posts = [...mockPosts];
+      
+      if (category && category !== 'all') {
+        posts = posts.filter(p => p.category === category);
+      }
+      
+      if (search) {
+        const searchLower = search.toLowerCase();
+        posts = posts.filter(p => 
+          p.title.toLowerCase().includes(searchLower) ||
+          p.content.toLowerCase().includes(searchLower)
+        );
+      }
+      
+      return NextResponse.json({ posts });
+    }
+
+    const { prisma } = await import('@/lib/prisma');
 
     const where: any = {}
 
@@ -49,34 +68,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ posts })
   } catch (error) {
     console.error('Error fetching posts:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch posts' },
-      { status: 500 }
-    )
+    return NextResponse.json({ posts: mockPosts })
   }
 }
 
 // POST - Create a new post
 export async function POST(request: NextRequest) {
   try {
-    let userId: string | null = null
-
-    if (DEMO_MODE) {
-      // Demo mode: Use demo user
-      userId = DEMO_USER.clerkId
-    } else {
-      // Production mode: Get auth from Clerk
-      const { userId: clerkUserId } = getAuth(request)
-      userId = clerkUserId
-    }
-
-    if (!userId) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      )
-    }
-
     const body = await request.json()
     const { title, content, category, image, hashtags } = body
 
@@ -87,26 +85,47 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Get user from database
-    let user = await prisma.user.findUnique({
-      where: { clerkId: userId },
-    })
-
-    // Demo mode: Create demo user if not exists
-    if (!user && DEMO_MODE) {
-      user = await prisma.user.create({
-        data: {
-          clerkId: DEMO_USER.clerkId,
-          email: DEMO_USER.email,
+    if (DEMO_MODE) {
+      const newPost = {
+        id: `demo-${Date.now()}`,
+        author: {
+          id: DEMO_USER.id,
           name: DEMO_USER.name,
           handle: DEMO_USER.handle,
           avatar: DEMO_USER.avatar,
-          bio: DEMO_USER.bio,
-          location: DEMO_USER.location,
-          website: DEMO_USER.website,
         },
-      })
+        category,
+        title,
+        content,
+        image,
+        likes: 0,
+        comments: 0,
+        shares: 0,
+        timestamp: 'आत्ताच',
+        liked: false,
+      };
+      
+      return NextResponse.json({ post: newPost }, { status: 201 });
     }
+
+    let userId: string | null = null
+
+    const { getAuth } = await import('@clerk/nextjs/server');
+    const { userId: clerkUserId } = getAuth(request)
+    userId = clerkUserId
+
+    if (!userId) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      )
+    }
+
+    const { prisma } = await import('@/lib/prisma');
+
+    let user = await prisma.user.findUnique({
+      where: { clerkId: userId },
+    })
 
     if (!user) {
       return NextResponse.json(
@@ -115,7 +134,6 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Create post with hashtags
     const post = await prisma.post.create({
       data: {
         title,

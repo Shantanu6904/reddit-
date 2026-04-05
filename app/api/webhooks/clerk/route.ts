@@ -1,6 +1,5 @@
-import { clerkClient } from '@clerk/nextjs/server'
-import { prisma } from '@/lib/prisma'
 import { NextRequest, NextResponse } from 'next/server'
+import { DEMO_MODE } from '@/lib/demo-config'
 
 // POST - Sync Clerk user to our database
 export async function POST(request: NextRequest) {
@@ -8,8 +7,14 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { id, email_addresses, first_name, last_name, image_url } = body.data
 
+    if (DEMO_MODE) {
+      return NextResponse.json({ success: true, message: 'Demo mode - user sync skipped' });
+    }
+
     const email = email_addresses[0]?.email_address
     const handle = `user${id.slice(-6)}`
+
+    const { prisma } = await import('@/lib/prisma');
 
     await prisma.user.upsert({
       where: { clerkId: id },

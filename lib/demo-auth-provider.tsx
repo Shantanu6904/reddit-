@@ -20,6 +20,7 @@ interface DemoAuthContextType {
   isLoaded: boolean;
   isSignedIn: boolean;
   signOut: () => Promise<void>;
+  signIn: (user: User) => void;
 }
 
 const DemoAuthContext = createContext<DemoAuthContextType | undefined>(undefined);
@@ -30,15 +31,34 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (DEMO_MODE) {
-      // In demo mode, automatically sign in with demo user
-      setUser(DEMO_USER as User);
+      // Check for existing session
+      const savedUser = localStorage.getItem('demo_user');
+      if (savedUser) {
+        try {
+          setUser(JSON.parse(savedUser));
+        } catch {
+          // Invalid data, use demo user
+          setUser(DEMO_USER as User);
+        }
+      } else {
+        // Auto sign in with demo user
+        setUser(DEMO_USER as User);
+      }
     }
     setIsLoaded(true);
   }, []);
 
   const signOut = async () => {
     if (DEMO_MODE) {
+      localStorage.removeItem('demo_user');
       setUser(null);
+    }
+  };
+
+  const signIn = (userData: User) => {
+    if (DEMO_MODE) {
+      localStorage.setItem('demo_user', JSON.stringify(userData));
+      setUser(userData);
     }
   };
 
@@ -49,6 +69,7 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
         isLoaded,
         isSignedIn: !!user,
         signOut,
+        signIn,
       }}
     >
       {children}

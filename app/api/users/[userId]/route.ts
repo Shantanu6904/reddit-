@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getAuth } from '@clerk/nextjs/server'
+import { DEMO_MODE, DEMO_USER } from '@/lib/demo-config'
+import { mockUsers, mockPosts } from '@/lib/mockData'
 
 // GET - Get user profile
 export async function GET(
@@ -9,6 +9,24 @@ export async function GET(
 ) {
   try {
     const { userId } = await params;
+
+    if (DEMO_MODE) {
+      const demoUser = {
+        id: DEMO_USER.id,
+        name: DEMO_USER.name,
+        handle: DEMO_USER.handle,
+        avatar: DEMO_USER.avatar,
+        bio: DEMO_USER.bio,
+        location: DEMO_USER.location,
+        website: DEMO_USER.website,
+        followers: 2341,
+        following: 845,
+        posts: mockPosts.filter(p => p.author.id === DEMO_USER.id || p.author.handle === DEMO_USER.handle),
+      };
+      return NextResponse.json({ user: demoUser });
+    }
+
+    const { prisma } = await import('@/lib/prisma');
 
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -61,7 +79,6 @@ export async function GET(
         website: user.website,
         followers: user._count.followedBy,
         following: user._count.following,
-        posts: user._count.followedBy,
         posts: user.posts,
       },
     });
@@ -81,6 +98,22 @@ export async function PATCH(
 ) {
   try {
     const { userId } = await params;
+
+    if (DEMO_MODE) {
+      return NextResponse.json({ 
+        user: {
+          id: DEMO_USER.id,
+          name: DEMO_USER.name,
+          handle: DEMO_USER.handle,
+          avatar: DEMO_USER.avatar,
+          bio: 'Demo mode - profile updated',
+        }
+      });
+    }
+
+    const { prisma } = await import('@/lib/prisma');
+    const { getAuth } = await import('@clerk/nextjs/server');
+    
     const { userId: authUserId } = getAuth(request);
 
     if (!authUserId) {

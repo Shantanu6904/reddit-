@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Noto_Sans_Devanagari } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from 'next-themes'
@@ -6,6 +6,7 @@ import { Toaster } from 'sonner'
 import { DEMO_MODE } from '@/lib/demo-config'
 import { DemoAuthProvider } from '@/lib/demo-auth-provider'
 import './globals.css'
+import PWARegister from '@/components/pwa-register'
 
 const geist = Geist({ subsets: ["latin"] });
 const geistMono = Geist_Mono({ subsets: ["latin"] });
@@ -19,6 +20,17 @@ export const metadata: Metadata = {
   description: 'एक प्लॅटफॉर्म मराठी साहित्य, कविता, कथा आणि कलेसाठी. A platform for Marathi literature and art enthusiasts.',
   keywords: ['Marathi', 'साहित्य', 'कविता', 'कथा', 'कला', 'Literature', 'Poetry', 'Stories', 'Art'],
   authors: [{ name: 'MarathiVerse Team' }],
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'MarathiVerse',
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'MarathiVerse',
+  },
   openGraph: {
     title: 'MarathiVerse - मराठी साहित्य आणि कलेचे विश्व',
     description: 'एक प्लॅटफॉर्म मराठी साहित्य, कविता, कथा आणि कलेसाठी',
@@ -41,8 +53,20 @@ export const metadata: Metadata = {
         type: 'image/svg+xml',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: '/apple-touch-icon.png',
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#E65C1A' },
+    { media: '(prefers-color-scheme: dark)', color: '#E67C3A' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -50,7 +74,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  // Demo mode: Use DemoAuthProvider without Clerk
   return (
     <html lang="mr" suppressHydrationWarning>
       <head />
@@ -58,6 +81,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <DemoAuthProvider>
             {children}
+            <PWARegister />
             <Toaster position="top-right" richColors closeButton />
           </DemoAuthProvider>
           <Analytics />

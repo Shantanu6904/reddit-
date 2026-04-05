@@ -1,19 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getAuth } from '@clerk/nextjs/server'
 import { DEMO_MODE, DEMO_USER } from '@/lib/demo-config'
+import { mockPosts } from '@/lib/mockData'
+
+const bookmarkedPosts = new Set<string>();
 
 // GET - Get user's bookmarks
 export async function GET(request: NextRequest) {
   try {
-    let userId: string | null = null
-
     if (DEMO_MODE) {
-      userId = DEMO_USER.clerkId
-    } else {
-      const { userId: clerkUserId } = getAuth(request)
-      userId = clerkUserId
+      const bookmarkedPostsList = mockPosts.filter(p => bookmarkedPosts.has(p.id));
+      return NextResponse.json({ 
+        bookmarks: bookmarkedPostsList.map(post => ({
+          ...post,
+          bookmarkedAt: new Date().toISOString(),
+        }))
+      });
     }
+
+    const { prisma } = await import('@/lib/prisma');
+    const { getAuth } = await import('@clerk/nextjs/server');
+    
+    const { userId } = getAuth(request)
 
     if (!userId) {
       return NextResponse.json(
@@ -25,22 +32,6 @@ export async function GET(request: NextRequest) {
     let user = await prisma.user.findUnique({
       where: { clerkId: userId },
     })
-
-    // Demo mode: Create demo user if not exists
-    if (!user && DEMO_MODE) {
-      user = await prisma.user.create({
-        data: {
-          clerkId: DEMO_USER.clerkId,
-          email: DEMO_USER.email,
-          name: DEMO_USER.name,
-          handle: DEMO_USER.handle,
-          avatar: DEMO_USER.avatar,
-          bio: DEMO_USER.bio,
-          location: DEMO_USER.location,
-          website: DEMO_USER.website,
-        },
-      })
-    }
 
     if (!user) {
       return NextResponse.json(
@@ -79,32 +70,13 @@ export async function GET(request: NextRequest) {
     })
   } catch (error) {
     console.error('Error fetching bookmarks:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch bookmarks' },
-      { status: 500 }
-    )
+    return NextResponse.json({ bookmarks: [] })
   }
 }
 
 // POST - Toggle bookmark
 export async function POST(request: NextRequest) {
   try {
-    let userId: string | null = null
-
-    if (DEMO_MODE) {
-      userId = DEMO_USER.clerkId
-    } else {
-      const { userId: clerkUserId } = getAuth(request)
-      userId = clerkUserId
-    }
-
-    if (!userId) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      )
-    }
-
     const body = await request.json()
     const { postId } = body
 
@@ -115,25 +87,31 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (DEMO_MODE) {
+      const isBookmarked = bookmarkedPosts.has(postId);
+      if (isBookmarked) {
+        bookmarkedPosts.delete(postId);
+      } else {
+        bookmarkedPosts.add(postId);
+      }
+      return NextResponse.json({ bookmarked: !isBookmarked });
+    }
+
+    const { prisma } = await import('@/lib/prisma');
+    const { getAuth } = await import('@clerk/nextjs/server');
+    
+    const { userId } = getAuth(request)
+
+    if (!userId) {
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 401 }
+      )
+    }
+
     let user = await prisma.user.findUnique({
       where: { clerkId: userId },
     })
-
-    // Demo mode: Create demo user if not exists
-    if (!user && DEMO_MODE) {
-      user = await prisma.user.create({
-        data: {
-          clerkId: DEMO_USER.clerkId,
-          email: DEMO_USER.email,
-          name: DEMO_USER.name,
-          handle: DEMO_USER.handle,
-          avatar: DEMO_USER.avatar,
-          bio: DEMO_USER.bio,
-          location: DEMO_USER.location,
-          website: DEMO_USER.website,
-        },
-      })
-    }
 
     if (!user) {
       return NextResponse.json(
@@ -142,7 +120,6 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Check if already bookmarked
     const existingBookmark = await prisma.bookmark.findUnique({
       where: {
         userId_postId: {
@@ -153,14 +130,12 @@ export async function POST(request: NextRequest) {
     })
 
     if (existingBookmark) {
-      // Remove bookmark
       await prisma.bookmark.delete({
         where: { id: existingBookmark.id },
       })
       return NextResponse.json({ bookmarked: false })
     }
 
-    // Add bookmark
     await prisma.bookmark.create({
       data: {
         userId: user.id,

@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import { Navbar } from '@/components/navbar';
+import { BottomNav } from '@/components/bottom-nav';
+import { PWAInstallPrompt } from '@/components/pwa-install-prompt';
 import { CategorySidebar } from '@/components/category-sidebar';
 import { PostFeed } from '@/components/post-feed';
 import { CreatePostModal } from '@/components/create-post-modal';
@@ -33,15 +35,15 @@ function HomeContent() {
       <Navbar onCreateClick={() => setIsModalOpen(true)} />
 
       <div className="flex">
-        {/* Sidebar */}
+        {/* Sidebar - Hidden on mobile */}
         <CategorySidebar activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
 
         {/* Main Content */}
-        <main className="flex-1 max-w-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-          {/* Create Post Button */}
+        <main className="flex-1 max-w-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 pb-24 lg:pb-8">
+          {/* Create Post Button - Hidden on mobile (use bottom nav) */}
           <button
             onClick={() => setIsModalOpen(true)}
-            className="w-full mb-8 flex items-center justify-center gap-2 px-6 py-4 rounded-lg bg-gradient-to-r from-primary to-primary/80 text-primary-foreground hover:shadow-lg transition-all font-semibold group font-devanagari"
+            className="hidden lg:flex w-full mb-8 items-center justify-center gap-2 px-6 py-4 rounded-lg bg-gradient-to-r from-primary to-primary/80 text-primary-foreground hover:shadow-lg transition-all font-semibold group font-devanagari"
           >
             <Plus className="w-5 h-5 group-hover:scale-110 transition-transform" />
             नवीन पोस्ट बनवा
@@ -73,6 +75,12 @@ function HomeContent() {
         {/* Right Sidebar - Empty on desktop for balance */}
         <div className="hidden xl:block w-64" />
       </div>
+
+      {/* Bottom Navigation for Mobile */}
+      <BottomNav onCreateClick={() => setIsModalOpen(true)} />
+
+      {/* PWA Install Prompt */}
+      <PWAInstallPrompt />
 
       {/* Create Post Modal */}
       <CreatePostModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

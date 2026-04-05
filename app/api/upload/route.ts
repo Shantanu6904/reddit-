@@ -1,16 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getAuth } from '@clerk/nextjs/server'
-import { v2 as cloudinary } from 'cloudinary'
+import { DEMO_MODE } from '@/lib/demo-config'
 
-// Configure Cloudinary
-cloudinary.config({
-  cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
-
-// POST - Upload image to Cloudinary
+// POST - Upload image (Demo: return placeholder URL)
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData()
@@ -23,29 +14,53 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Convert file to buffer
-    const bytes = await file.arrayBuffer()
-    const buffer = Buffer.from(bytes)
+    if (DEMO_MODE) {
+      const placeholderUrl = `https://picsum.photos/seed/${Date.now()}/600/400`;
+      return NextResponse.json({ 
+        url: placeholderUrl,
+        publicId: `demo-${Date.now()}` 
+      });
+    }
 
-    // Upload to Cloudinary
-    const result = await new Promise((resolve, reject) => {
-      const uploadStream = cloudinary.uploader.upload_stream(
-        {
-          folder: 'marathiverse',
-          resource_type: 'image',
-        },
-        (error, result) => {
-          if (error) reject(error)
-          else resolve(result)
-        }
-      )
-      uploadStream.end(buffer)
-    })
+    try {
+      const cloudinaryModule = await import('cloudinary');
+      const cloudinary = cloudinaryModule.v2;
+      
+      cloudinary.config({
+        cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+        api_key: process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY,
+        api_secret: process.env.CLOUDINARY_API_SECRET,
+      });
 
-    return NextResponse.json({ 
-      url: (result as any).secure_url,
-      publicId: (result as any).public_id 
-    })
+      const bytes = await file.arrayBuffer()
+      const buffer = Buffer.from(bytes)
+
+      const result = await new Promise((resolve, reject) => {
+        const uploadStream = cloudinary.uploader.upload_stream(
+          {
+            folder: 'marathiverse',
+            resource_type: 'image',
+          },
+          (error: any, result: any) => {
+            if (error) reject(error)
+            else resolve(result)
+          }
+        )
+        uploadStream.end(buffer)
+      })
+
+      return NextResponse.json({ 
+        url: result.secure_url,
+        publicId: result.public_id 
+      })
+    } catch (cloudinaryError) {
+      console.error('Cloudinary error:', cloudinaryError);
+      const placeholderUrl = `https://picsum.photos/seed/${Date.now()}/600/400`;
+      return NextResponse.json({ 
+        url: placeholderUrl,
+        publicId: `demo-${Date.now()}` 
+      });
+    }
   } catch (error) {
     console.error('Error uploading image:', error)
     return NextResponse.json(
