@@ -73,20 +73,14 @@ export function UserButton({ afterSignOutUrl = '/' }: UserButtonProps) {
     );
   }
 
-  // In production mode, try to use Clerk's UserButton
-  try {
-    const ClerkUserButton = require('@clerk/nextjs').UserButton;
-    return <ClerkUserButton afterSignOutUrl={afterSignOutUrl} />;
-  } catch (error) {
-    // Fallback if Clerk is not configured
-    return (
-      <Link href="/sign-in" className="flex items-center gap-2">
-        <Avatar className="h-8 w-8">
-          <AvatarFallback>
-            <User className="h-4 w-4" />
-          </AvatarFallback>
-        </Avatar>
-      </Link>
-    );
-  }
+  // In production mode, just link to sign-in
+  return (
+    <Link href="/sign-in" className="flex items-center gap-2">
+      <Avatar className="h-8 w-8">
+        <AvatarFallback>
+          <User className="h-4 w-4" />
+        </AvatarFallback>
+      </Avatar>
+    </Link>
+  );
 }
