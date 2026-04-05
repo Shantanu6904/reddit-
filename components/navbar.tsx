@@ -78,11 +78,12 @@ export function Navbar({ onCreateClick }: NavbarProps) {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-primary/90 to-secondary flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
-                <span className="text-xl">🌟</span>
-              </div>
-              <div className="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-xl blur opacity-30 group-hover:opacity-50 transition-opacity" />
+            <div className="relative w-10 h-10">
+              <img 
+                src="/logo.svg" 
+                alt="MarathiVerse" 
+                className="w-full h-full transform group-hover:scale-110 transition-transform duration-300"
+              />
             </div>
             <div className="hidden sm:block">
               <span className="text-xl font-bold gradient-text font-devanagari">

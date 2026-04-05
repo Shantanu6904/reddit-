@@ -23,11 +23,6 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'default',
-    title: 'MarathiVerse',
-  },
-  appleWebApp: {
-    capable: true,
     statusBarStyle: 'black-translucent',
     title: 'MarathiVerse',
   },
@@ -41,26 +36,18 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
+        url: '/logo.svg',
         type: 'image/svg+xml',
       },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: '/logo.svg',
   },
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#E65C1A' },
-    { media: '(prefers-color-scheme: dark)', color: '#E67C3A' },
+    { media: '(prefers-color-scheme: light)', color: '#FF6B35' },
+    { media: '(prefers-color-scheme: dark)', color: '#FF8533' },
   ],
   width: 'device-width',
   initialScale: 1,

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9933"/>
+      <stop offset="50%" style="stop-color:#FF6B35"/>
+      <stop offset="100%" style="stop-color:#138808"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="45" fill="url(#logoGrad)"/>
+  
+  <!-- Devanagari 'म' (Ma) -->
+  <path d="M30 70 L30 35 Q30 25 40 25 L55 25 Q65 25 65 35 L65 40 Q65 50 55 50 L45 50 L45 70" 
+        fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 55 L70 55" 
+        fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  
+  <!-- Star sparkle -->
+  <polygon points="75,20 78,28 87,28 80,33 83,42 75,37 70,42 73,33 66,28 75,28" 
+           fill="white"/>
+</svg>

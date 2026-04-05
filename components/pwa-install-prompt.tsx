@@ -61,8 +61,8 @@ export function PWAInstallPrompt() {
   return (
     <div className="fixed bottom-20 left-4 right-4 z-50 animate-slide-up lg:hidden">
       <div className="bg-card border border-border rounded-xl shadow-lg p-4 flex items-center gap-4">
-        <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
-          <span className="text-2xl">🌟</span>
+        <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
+          <img src="/logo.svg" alt="MarathiVerse" className="w-10 h-10" />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-card-foreground font-devanagari">

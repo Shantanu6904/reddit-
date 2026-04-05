@@ -65,8 +65,8 @@ export default function SignInPage() {
         <div className="bg-card border border-border rounded-2xl shadow-xl p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-              <Sparkles className="w-8 h-8 text-white" />
+            <div className="w-20 h-20 mx-auto mb-4">
+              <img src="/logo.svg" alt="MarathiVerse" className="w-full h-full" />
             </div>
             <h1 className="text-2xl font-bold text-foreground font-devanagari mb-2">
               MarathiVerse मध्ये स्वागत आहे
