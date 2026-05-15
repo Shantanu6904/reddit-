@@ -62,14 +62,14 @@ export function PWAInstallPrompt() {
     <div className="fixed bottom-20 left-4 right-4 z-50 animate-slide-up lg:hidden">
       <div className="bg-card border border-border rounded-xl shadow-lg p-4 flex items-center gap-4">
         <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
-          <img src="/logo.svg" alt="MarathiVerse" className="w-10 h-10" />
+          <img src="/logo.svg" alt="अभिव्यक्ती" className="w-10 h-10" />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-card-foreground font-devanagari">
             App इंस्टॉल करा
           </h3>
           <p className="text-sm text-muted-foreground font-devanagari truncate">
-            MarathiVerse तुमच्या फोनवर वापरा
+            अभिव्यक्ती तुमच्या फोनवर वापरा
           </p>
         </div>
         <div className="flex gap-2">

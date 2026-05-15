@@ -7,13 +7,13 @@ export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true'
 export const DEMO_USER = {
   id: 'demo-user-1',
   clerkId: 'demo-clerk-id',
-  email: 'demo@marathiverse.local',
-  name: 'राज शर्मा',
-  handle: '@rajsharma',
-  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
-  bio: 'मराठी साहित्य आणि कलेचे प्रेमी | लेखक | कलाकार',
-  location: 'मुंबई, महाराष्ट्र',
-  website: 'https://marathiverse.local',
+  email: 'demo@abhivyakti.app',
+  name: 'Srushti Kulkarni',
+  handle: '@srushtik',
+  avatar: 'https://i.pinimg.com/736x/0e/16/1a/0e161a19af88755412121540e80a562c.jpg',
+  bio: 'अभिव्यक्तीची प्रेमी | लेखिका | कलाकार',
+  location: 'पुणे, महाराष्ट्र',
+  website: 'https://abhivyakti.app',
 }
 
 // Demo mode settings

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Home, Search, PlusCircle, Bell, User, Sparkles, BookOpen } from 'lucide-react';
+import { Home, Search, PlusCircle, Bell, User, Sparkles, BookOpen, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -33,6 +33,13 @@ export function BottomNav({ onCreateClick, hasNotifications }: BottomNavProps) {
       activeIcon: PlusCircle,
       label: 'पोस्ट',
       isButton: true,
+    },
+    {
+      href: '/messages',
+      icon: MessageSquare,
+      activeIcon: MessageSquare,
+      label: 'संदेश',
+      isActive: pathname === '/messages' || pathname.startsWith('/messages/'),
     },
     {
       href: '/notifications',

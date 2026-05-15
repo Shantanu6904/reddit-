@@ -66,10 +66,10 @@ export default function SignInPage() {
           {/* Header */}
           <div className="text-center mb-8">
             <div className="w-20 h-20 mx-auto mb-4">
-              <img src="/logo.svg" alt="MarathiVerse" className="w-full h-full" />
+              <img src="/logo.svg" alt="अभिव्यक्ती" className="w-full h-full" />
             </div>
             <h1 className="text-2xl font-bold text-foreground font-devanagari mb-2">
-              MarathiVerse मध्ये स्वागत आहे
+              अभिव्यक्ती मध्ये स्वागत आहे
             </h1>
             <p className="text-muted-foreground font-devanagari">
               तुमच्या खात्यात प्रवेश करा

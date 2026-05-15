@@ -26,9 +26,9 @@ export interface Post {
 
 export const currentUser: User = {
   id: '1',
-  name: 'राज शर्मा',
-  handle: '@rajsharma',
-  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
+  name: 'Srushti Kulkarni',
+  handle: '@srushtik',
+  avatar: 'https://i.pinimg.com/736x/0e/16/1a/0e161a19af88755412121540e80a562c.jpg',
   bio: 'मराठी साहित्य आणि कलेचा प्रेमी | लेखक | कलाकार',
   followers: 2341,
   following: 845,

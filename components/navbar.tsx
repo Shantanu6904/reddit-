@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/use-auth';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
-import { Bell, Menu, X, Search, Moon, Sun, Plus, Sparkles, Home, User, Bookmark, Settings, Hash } from 'lucide-react';
+import { Bell, Menu, X, Search, Moon, Sun, Plus, Sparkles, Home, User, Bookmark, Settings, Hash, Library, MessageSquare } from 'lucide-react';
 import { NotificationsDropdown } from './notifications-dropdown';
 import { UserButton } from '@/lib/user-button';
 import { SignInButton } from '@/lib/sign-in-button';
@@ -64,6 +64,8 @@ export function Navbar({ onCreateClick }: NavbarProps) {
     { href: '/', icon: Home, label: 'होम' },
     { href: '/explore', icon: Sparkles, label: 'एक्सप्लोर' },
     { href: '/search', icon: Search, label: 'शोध' },
+    { href: '/collections', icon: Bookmark, label: 'संग्रह' },
+    { href: '/messages', icon: MessageSquare, label: 'संदेश' },
     { href: '/notifications', icon: Bell, label: 'सूचना' },
     { href: '/profile', icon: User, label: 'प्रोफाइल' },
   ];
@@ -77,17 +79,17 @@ export function Navbar({ onCreateClick }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative w-10 h-10">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="relative w-9 h-9">
               <img 
-                src="/logo.svg" 
-                alt="MarathiVerse" 
+                src="/favicon.svg" 
+                alt="अभिव्यक्ती" 
                 className="w-full h-full transform group-hover:scale-110 transition-transform duration-300"
               />
             </div>
             <div className="hidden sm:block">
-              <span className="text-xl font-bold gradient-text font-devanagari">
-                MarathiVerse
+              <span className="text-xl font-bold gradient-text font-devanagari tracking-wide">
+                अभिव्यक्ती
               </span>
             </div>
           </Link>

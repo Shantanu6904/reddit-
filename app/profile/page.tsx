@@ -96,7 +96,7 @@ export default function ProfilePage() {
             <div className="w-24 h-24 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
               <Sparkles className="w-12 h-12 text-primary" />
             </div>
-            <h1 className="text-2xl font-bold mb-4 font-devanagari">MarathiVerse मध्ये सामील व्हा</h1>
+            <h1 className="text-2xl font-bold mb-4 font-devanagari">अभिव्यक्ती मध्ये सामील व्हा</h1>
             <p className="text-muted-foreground mb-8 font-devanagari">
               तुमची प्रोफाइल बनवा, पोस्ट शेअर करा, आणि समुदायाशी जोडा
             </p>

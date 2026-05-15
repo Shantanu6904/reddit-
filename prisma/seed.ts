@@ -5,7 +5,7 @@ const prisma = new PrismaClient()
 const sampleUsers = [
   {
     clerkId: 'demo-user-1',
-    email: 'demo1@marathiverse.com',
+    email: 'demo1@abhivyakti.app',
     name: 'अर्जुन पाटील',
     handle: '@arjun',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=arjun',
@@ -14,7 +14,7 @@ const sampleUsers = [
   },
   {
     clerkId: 'demo-user-2',
-    email: 'demo2@marathiverse.com',
+    email: 'demo2@abhivyakti.app',
     name: 'प्रिया देशमुख',
     handle: '@priya',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=priya',
@@ -23,7 +23,7 @@ const sampleUsers = [
   },
   {
     clerkId: 'demo-user-3',
-    email: 'demo3@marathiverse.com',
+    email: 'demo3@abhivyakti.app',
     name: 'राहुल जाधव',
     handle: '@rahul',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=rahul',

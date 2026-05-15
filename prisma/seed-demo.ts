@@ -11,13 +11,13 @@ async function main() {
     update: {},
     create: {
       clerkId: 'demo-clerk-id',
-      email: 'demo@marathiverse.local',
+      email: 'demo@abhivyakti.app',
       name: 'राज शर्मा',
       handle: '@rajsharma',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
       bio: 'मराठी साहित्य आणि कलेचे प्रेमी | लेखक | कलाकार',
       location: 'मुंबई, महाराष्ट्र',
-      website: 'https://marathiverse.local',
+      website: 'https://abhivyakti.app',
     },
   })
 

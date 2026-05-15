@@ -1,22 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 140" fill="none">
   <defs>
-    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FF9933"/>
-      <stop offset="50%" style="stop-color:#FF6B35"/>
-      <stop offset="100%" style="stop-color:#138808"/>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B84A12" />
+      <stop offset="35%" stop-color="#D4762A" />
+      <stop offset="65%" stop-color="#C89D3C" />
+      <stop offset="100%" stop-color="#1A7A6B" />
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C85C1A" />
+      <stop offset="30%" stop-color="#D4A04A" />
+      <stop offset="70%" stop-color="#C89D3C" />
+      <stop offset="100%" stop-color="#1A7A6B" />
+    </linearGradient>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4762A" stop-opacity="0.3" />
+      <stop offset="50%" stop-color="#C89D3C" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#1A7A6B" stop-opacity="0.3" />
     </linearGradient>
   </defs>
-  
-  <!-- Background circle -->
-  <circle cx="50" cy="50" r="45" fill="url(#logoGrad)"/>
-  
-  <!-- Devanagari 'म' (Ma) -->
-  <path d="M30 70 L30 35 Q30 25 40 25 L55 25 Q65 25 65 35 L65 40 Q65 50 55 50 L45 50 L45 70" 
-        fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M30 55 L70 55" 
-        fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
-  
-  <!-- Star sparkle -->
-  <polygon points="75,20 78,28 87,28 80,33 83,42 75,37 70,42 73,33 66,28 75,28" 
-           fill="white"/>
+
+  <!-- === ICON: Circular badge === -->
+  <g transform="translate(70, 70)">
+    <!-- Outer ring -->
+    <circle cx="0" cy="0" r="58" stroke="url(#g1)" stroke-width="2.5" fill="none" opacity="0.3" />
+    <circle cx="0" cy="0" r="52" stroke="url(#g1)" stroke-width="1" fill="none" opacity="0.15" />
+
+    <!-- Background circle -->
+    <circle cx="0" cy="0" r="48" fill="url(#g1)" opacity="0.08" />
+
+    <!-- === Stylized "अ" - the first letter of अभिव्यक्ती === -->
+    <!-- Vertical stem -->
+    <path d="M-2 -30 L-2 30" stroke="url(#g1)" stroke-width="5.5" stroke-linecap="round" />
+    <!-- Top horizontal bar -->
+    <path d="M-24 -30 L24 -30" stroke="url(#g1)" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Curved head -->
+    <path d="M-24 -30 Q-34 -18 -28 -8" stroke="url(#g1)" stroke-width="4" fill="none" stroke-linecap="round" />
+
+    <!-- === Flowing "expression" swoosh from the अ === -->
+    <!-- Main creative arc - like a wave of expression -->
+    <path d="M4 -18 Q35 -14 45 5 Q52 18 40 30" stroke="url(#g1)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8" />
+    <!-- Inner accent arc -->
+    <path d="M8 -12 Q30 -8 38 8 Q44 18 34 26" stroke="#D4A04A" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5" />
+
+    <!-- === Decorative dots === -->
+    <circle cx="-32" cy="-18" r="2.5" fill="#C85C1A" opacity="0.5" />
+    <circle cx="38" cy="36" r="2" fill="#D4A04A" opacity="0.6" />
+    <circle cx="48" cy="-22" r="1.8" fill="#1A7A6B" opacity="0.4" />
+    <circle cx="-22" cy="36" r="1.5" fill="#C85C1A" opacity="0.3" />
+
+    <!-- === Small quill/pen nib suggestion at bottom === -->
+    <path d="M-15 32 Q-8 38 -2 35" stroke="#C89D3C" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4" />
+    <path d="M15 32 Q8 38 2 35" stroke="#C89D3C" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4" />
+  </g>
+
+  <!-- === TEXT: अभिव्यक्ती === -->
+  <text
+    x="145" y="76"
+    font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif"
+    font-size="48"
+    font-weight="700"
+    fill="url(#g2)"
+    letter-spacing="2"
+  >
+    अभिव्यक्ती
+  </text>
+
+  <!-- Underline accent -->
+  <rect x="146" y="88" width="195" height="2.5" rx="1" fill="url(#g3)" />
+  <rect x="146" y="88" width="68" height="2.5" rx="1" fill="url(#g2)" opacity="0.6" />
+
+  <!-- === TAGLINE === -->
+  <text
+    x="146" y="110"
+    font-family="'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif"
+    font-size="13"
+    font-weight="500"
+    fill="#1A7A6B"
+    opacity="0.6"
+    letter-spacing="4"
+  >
+    मराठी साहित्य  ·  कविता  ·  कला
+  </text>
+
+  <!-- Small decorative swoosh under tagline -->
+  <path d="M146 118 Q200 122 260 118" stroke="#C89D3C" stroke-width="1" fill="none" opacity="0.25" stroke-linecap="round" />
 </svg>

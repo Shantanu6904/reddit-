@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marathiverse-v1';
+const CACHE_NAME = 'abhivyakti-v1';
 const OFFLINE_URL = '/';
 
 const urlsToCache = [

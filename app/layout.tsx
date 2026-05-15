@@ -16,31 +16,23 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: 'MarathiVerse - मराठी साहित्य आणि कलेचे विश्व',
-  description: 'एक प्लॅटफॉर्म मराठी साहित्य, कविता, कथा आणि कलेसाठी. A platform for Marathi literature and art enthusiasts.',
-  keywords: ['Marathi', 'साहित्य', 'कविता', 'कथा', 'कला', 'Literature', 'Poetry', 'Stories', 'Art'],
-  authors: [{ name: 'MarathiVerse Team' }],
+  title: 'अभिव्यक्ती - मराठी साहित्य आणि कलेचे विश्व',
+  description: 'अभिव्यक्ती — एक प्लॅटफॉर्म मराठी साहित्य, कविता, कथा आणि कलेसाठी. A platform for Marathi literature and art.',
+  keywords: ['Marathi', 'साहित्य', 'कविता', 'कथा', 'कला', 'अभिव्यक्ती', 'Literature', 'Poetry', 'Stories', 'Art'],
+  authors: [{ name: 'अभिव्यक्ती Team' }],
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'MarathiVerse',
+    title: 'अभिव्यक्ती',
   },
-  openGraph: {
-    title: 'MarathiVerse - मराठी साहित्य आणि कलेचे विश्व',
-    description: 'एक प्लॅटफॉर्म मराठी साहित्य, कविता, कथा आणि कलेसाठी',
-    type: 'website',
-    locale: 'mr_IN',
-  },
-  generator: 'v0.app',
   icons: {
     icon: [
-      {
-        url: '/logo.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/logo.svg', type: 'image/svg+xml', sizes: '400x120' },
     ],
-    apple: '/logo.svg',
+    apple: '/favicon.svg',
+    shortcut: '/favicon.svg',
   },
 }
 

@@ -1,4 +1,4 @@
-// Prisma schema for MarathiVerse database
+// Prisma schema for अभिव्यक्ती database
 
 generator client {
   provider = "prisma-client-js"

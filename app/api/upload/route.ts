@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
       const result = await new Promise((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(
           {
-            folder: 'marathiverse',
+            folder: 'abhivyakti',
             resource_type: 'image',
           },
           (error: any, result: any) => {
